@@ -1,0 +1,19 @@
+import { Field, InputType } from '@nestjs/graphql';
+import { IsNotEmpty, IsString } from 'class-validator';
+
+@InputType()
+export class CreateRestaurantInput {
+  @Field()
+  @IsString()
+  @IsNotEmpty()
+  name!: string;
+
+  @Field()
+  @IsString()
+  @IsNotEmpty()
+  address!: string;
+
+  @Field({ nullable: true })
+  @IsString()
+  phone?: string;
+}
